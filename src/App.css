@@ -2,19 +2,98 @@
   width: 1126px;
   max-width: 100%;
   margin: 0 auto;
-  padding: 32px 20px 48px;
+  padding: 24px 20px 56px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 22px;
 }
 
-.app-header {
+/* ---------- Шапка и навигация ---------- */
+.header {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 22px;
+  box-shadow: var(--shadow);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header__logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.header__name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-h);
+  letter-spacing: -0.01em;
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.header__link {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.header__link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.header__link--active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.header__link--active:hover {
+  color: #fff;
+}
+
+/* ---------- Заголовок страницы ---------- */
+.page-heading {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  padding: 4px 4px 0;
 }
 
-.eyebrow {
+.page-heading__eyebrow {
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -22,53 +101,59 @@
   font-weight: 600;
 }
 
-.app-header h1 {
-  font-size: 2.2rem;
+.page-heading__title {
+  font-size: 2.1rem;
   letter-spacing: -0.02em;
+  color: var(--text-h);
+  margin: 0;
 }
 
-.subtitle {
-  max-width: 620px;
+.page-heading__lead {
+  max-width: 760px;
+  margin: 0;
 }
 
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 20px;
-  box-shadow: var(--shadow);
-}
-
+/* ---------- Сводные карточки ---------- */
 .summary-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 16px;
 }
 
-.stat {
+.summary-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
-.stat-label {
+.summary-card__label {
+  margin: 0;
   font-size: 0.85rem;
 }
 
-.stat-value {
+.summary-card__value {
+  margin: 0;
   font-size: 1.9rem;
-  color: var(--text-h);
   font-weight: 700;
   line-height: 1.1;
+  color: var(--text-h);
 }
 
-.stat-hint {
-  font-size: 0.8rem;
+.summary-card__hint {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
 }
 
+/* ---------- Раскладка ---------- */
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
   gap: 20px;
   align-items: start;
 }
@@ -79,270 +164,440 @@
   gap: 20px;
 }
 
-.section-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
+.panel--main {
+  min-width: 0;
 }
 
-.muted {
-  font-size: 0.85rem;
-  color: var(--text);
-  opacity: 0.8;
-}
-
-.filters {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.search {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 0.85rem;
-}
-
-.search input {
-  font: inherit;
-  padding: 10px 12px;
+.panel {
+  background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--bg);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.panel__title {
+  margin: 0;
+  font-size: 1.15rem;
   color: var(--text-h);
 }
 
-.search input:focus-visible,
-.chip:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.chips {
+.section-head {
   display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
   flex-wrap: wrap;
-  gap: 8px;
 }
 
-.chip {
-  font: inherit;
-  font-size: 0.85rem;
-  padding: 6px 12px;
-  border-radius: 999px;
+.muted {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* ---------- Поиск ---------- */
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.search__input {
+  flex: 1;
+  padding: 11px 14px;
+  border-radius: 10px;
   border: 1px solid var(--border);
-  background: transparent;
+  background: var(--bg-soft);
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.search__input::placeholder {
+  color: var(--muted);
+}
+
+.search__input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.search__clear {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  font: inherit;
+  font-size: 0.88rem;
   color: var(--text);
   cursor: pointer;
 }
 
-.chip.active {
-  background: var(--accent-soft);
+.search__clear:hover {
   border-color: var(--accent);
   color: var(--accent);
-  font-weight: 600;
 }
 
-.empty {
-  padding: 24px;
-  text-align: center;
-  border: 1px dashed var(--border);
-  border-radius: 10px;
+/* ---------- Фильтр по категориям ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
 }
 
+.chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  font: inherit;
+  font-size: 0.88rem;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.chip--active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ---------- Список тренировок ---------- */
 .workout-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
+  gap: 14px;
 }
 
-.workout-row {
+.workout-list__item {
+  margin: 0;
+}
+
+.workout {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.workout__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.workout__title {
+  margin: 0;
+  font-size: 1.02rem;
+  color: var(--text-h);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.workout__star {
+  color: #f0a500;
+}
+
+.workout__badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.workout__description {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.workout-numbers {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 220px;
-  gap: 16px;
-  padding: 16px 0;
-  border-top: 1px solid var(--border);
+  grid-template-columns: 1.4fr 1fr 0.9fr 1.1fr;
+  gap: 12px;
+  margin: 0;
 }
 
-.workout-row:first-child {
-  border-top: none;
-  padding-top: 0;
+.workout-numbers__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 
-.workout-main {
+.workout-numbers__item dt {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.workout-numbers__item dd {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.difficulty {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.workout__location {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+/* ---------- Бейджи ---------- */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.badge--category {
+  background: rgba(37, 99, 235, 0.1);
+  border-color: rgba(37, 99, 235, 0.25);
+  color: var(--accent);
+}
+
+.badge--completed {
+  background: rgba(22, 163, 74, 0.12);
+  border-color: rgba(22, 163, 74, 0.3);
+  color: #15803d;
+}
+
+.badge--planned {
+  background: rgba(202, 138, 4, 0.12);
+  border-color: rgba(202, 138, 4, 0.3);
+  color: #a16207;
+}
+
+.badge--in-progress {
+  background: rgba(219, 39, 119, 0.1);
+  border-color: rgba(219, 39, 119, 0.28);
+  color: #be185d;
+}
+
+.badge--skipped {
+  background: rgba(100, 116, 139, 0.14);
+  border-color: rgba(100, 116, 139, 0.3);
+  color: #475569;
+}
+
+/* ---------- Сложность ---------- */
+.difficulty {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.85rem;
+}
+
+.difficulty__dots {
+  color: var(--accent);
+  letter-spacing: 2px;
+}
+
+.difficulty__value {
+  color: var(--muted);
+}
+
+/* ---------- Статистика по категориям ---------- */
+.stats-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.stats-row {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.workout-title {
+.stats-row__head {
   display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.workout-title h3 {
-  font-size: 1rem;
-}
-
-.star {
-  color: var(--warning);
-}
-
-.workout-description {
-  font-size: 0.9rem;
-}
-
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
+  justify-content: space-between;
   gap: 10px;
-  font-size: 0.8rem;
 }
 
-.status,
-.badge {
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 999px;
+.stats-row__label {
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.stats-row__value {
+  font-size: 0.85rem;
+  color: var(--muted);
   white-space: nowrap;
 }
 
-.badge {
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-.status-completed {
-  background: var(--success-soft);
-  color: var(--success);
-}
-
-.status-planned {
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-.status-in-progress {
-  background: var(--warning-soft);
-  color: var(--warning);
-}
-
-.status-skipped {
-  background: var(--danger-soft);
-  color: var(--danger);
-}
-
-.workout-numbers {
-  margin: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px 12px;
-  align-content: start;
-  font-size: 0.8rem;
-}
-
-.workout-numbers dt {
-  opacity: 0.75;
-}
-
-.workout-numbers dd {
-  margin: 0;
-  color: var(--text-h);
-  font-weight: 600;
-}
-
-.side h2 {
-  margin-bottom: 12px;
-}
-
-.bar-list,
-.trend {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.bar-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 0.85rem;
-  margin-bottom: 4px;
-}
-
-.bar-track {
+.stats-row__track {
   height: 8px;
   border-radius: 999px;
-  background: var(--bg);
+  background: var(--bg-soft);
   overflow: hidden;
 }
 
-.bar-fill {
+.stats-row__bar {
   height: 100%;
   border-radius: 999px;
   background: var(--accent);
 }
 
-.trend li {
-  display: grid;
-  grid-template-columns: 20px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.85rem;
-}
-
-.trend-value {
-  color: var(--text-h);
-  font-weight: 700;
-}
-
+/* ---------- Ближайшие тренировки ---------- */
 .plain-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  font-size: 0.9rem;
 }
 
-.plain-list li {
+.plain-list__item {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: baseline;
   gap: 12px;
-  flex-wrap: wrap;
+  font-size: 0.92rem;
+}
+
+/* ---------- Состояния ---------- */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 56px 20px;
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+}
+
+.loading__spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  animation: spin 0.9s linear infinite;
+}
+
+.loading__text {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 44px 20px;
+  background: rgba(220, 38, 38, 0.06);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  border-radius: 14px;
+}
+
+.error__text {
+  margin: 0;
+  font-weight: 600;
+  color: #b91c1c;
+}
+
+.error__retry {
+  padding: 9px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(220, 38, 38, 0.4);
+  background: transparent;
+  font: inherit;
+  font-size: 0.9rem;
+  color: #b91c1c;
+  cursor: pointer;
+}
+
+.error__retry:hover {
+  background: rgba(220, 38, 38, 0.1);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 36px 20px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.empty__title {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.empty__hint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 
 @media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .summary-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 640px) {
-  .app {
-    padding: 20px 14px 32px;
-  }
-
-  .app-header h1 {
-    font-size: 1.7rem;
-  }
-
-  .workout-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .workout-numbers {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding-top: 8px;
-    border-top: 1px dashed var(--border);
   }
 }
