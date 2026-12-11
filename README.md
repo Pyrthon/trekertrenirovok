@@ -26,6 +26,16 @@ npm run preview  # локальный просмотр сборки
 npm run lint     # проверка кода линтером
 ```
 
+## Публикация
+
+Приложение публикуется на GitHub Pages по адресу
+<https://pyrthon.github.io/trekertrenirovok/>.
+
+Публикация автоматическая: каждый push в ветку `main` запускает workflow
+`.github/workflows/deploy.yml`, который собирает проект и выкладывает `dist/`.
+Так как сайт живёт в подпапке, в `vite.config.ts` указано
+`base: '/trekertrenirovok/'`.
+
 ## Структура проекта
 
 ```
