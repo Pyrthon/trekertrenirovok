@@ -1,34 +1,39 @@
+import { NavLink } from 'react-router-dom'
+
 interface HeaderItem {
   label: string
-  active?: boolean
+  to: string
 }
 
-interface HeaderProps {
-  appName: string
-  items: HeaderItem[]
-}
+const ITEMS: HeaderItem[] = [
+  { label: 'Главная', to: '/' },
+  { label: 'Тренировки', to: '/workouts' },
+  { label: 'План', to: '/plan' },
+  { label: 'Статистика', to: '/stats' },
+]
 
-export default function Header({ appName, items }: HeaderProps) {
+export default function Header() {
   return (
     <header className="header">
       <div className="header__inner">
-        <div className="header__brand">
-          <span className="header__logo" aria-hidden="true">
+        <NavLink className="header__brand" to="/">
+          <span className="header__mark" aria-hidden="true">
             ТР
           </span>
-          <span className="header__name">{appName}</span>
-        </div>
-
+          <span className="header__name">Трекер тренировок</span>
+        </NavLink>
         <nav className="header__nav" aria-label="Основная навигация">
-          {items.map((item) => (
-            <a
-              key={item.label}
-              href={`#${item.label.toLowerCase()}`}
-              className={item.active ? 'header__link header__link--active' : 'header__link'}
-              aria-current={item.active ? 'page' : undefined}
+          {ITEMS.map((item) => (
+            <NavLink
+              key={item.to}
+              className={({ isActive }) =>
+                isActive ? 'header__link header__link--active' : 'header__link'
+              }
+              to={item.to}
+              end={item.to === '/'}
             >
               {item.label}
-            </a>
+            </NavLink>
           ))}
         </nav>
       </div>
