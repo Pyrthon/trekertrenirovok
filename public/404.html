@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      const base = '/trekertrenirovok'
+      const path = window.location.pathname
+      const params = new URLSearchParams(window.location.search)
+      const query = params.toString()
+      const hash = window.location.hash
+      const appPath = path.startsWith(base) ? path.slice(base.length) : path
+      const target = `${base}/?__path=${encodeURIComponent(`${base}${appPath}${query}${hash}`)}`
+      window.location.replace(target)
+    </script>
+    <title>Трекер тренировок</title>
+  </head>
+  <body>
+    <p>Загрузка приложения…</p>
+  </body>
+</html>
